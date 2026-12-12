@@ -1256,7 +1256,7 @@ fn drain_plugin_req(
             if apply_set_option(app, &option, &value, false).is_ok() {
                 app.user_set_options.insert(option.clone());
                 // pane-border-status changes the effective content height (#288)
-                if option == "pane-border-status" {
+                if option == "pane-border-status" || option == "pane-border-type" {
                     resize_all_panes(app);
                 }
                 if option == "window-size" && crate::resize_window::refresh_dynamic_window_sizes(app) {
@@ -1267,7 +1267,7 @@ fn drain_plugin_req(
         CtrlReq::SetOptionQuiet(option, value, quiet) => {
             if apply_set_option(app, &option, &value, quiet).is_ok() {
                 app.user_set_options.insert(option.clone());
-                if option == "pane-border-status" {
+                if option == "pane-border-status" || option == "pane-border-type" {
                     resize_all_panes(app);
                 }
                 if option == "window-size" && crate::resize_window::refresh_dynamic_window_sizes(app) {
@@ -4807,6 +4807,7 @@ pub fn run_server(session_name: String, socket_name: Option<String>, initial_com
                                 combined_buf.push('}');
                             }
                         }
+                        helpers::append_pane_border_type_json(&app, &mut combined_buf);
                         helpers::append_copy_ln_json(&app, &mut combined_buf);
                         helpers::append_floats_json(&app, &mut combined_buf);
                         // set-titles: when on, ship the expanded set-titles-string
@@ -6998,7 +6999,7 @@ pub fn run_server(session_name: String, socket_name: Option<String>, initial_com
                         let sync = crate::warm_pane_sync::for_option_change(&option, &app);
                         crate::warm_pane_sync::apply(&mut app, &*pty_system, sync);
                         // pane-border-status changes the effective content height (#288)
-                        if option == "pane-border-status" {
+                        if option == "pane-border-status" || option == "pane-border-type" {
                             resize_all_panes(&mut app);
                         }
                         if option == "window-size" && crate::resize_window::refresh_dynamic_window_sizes(&mut app) {
@@ -7030,7 +7031,7 @@ pub fn run_server(session_name: String, socket_name: Option<String>, initial_com
                         let sync = crate::warm_pane_sync::for_option_change(&option, &app);
                         crate::warm_pane_sync::apply(&mut app, &*pty_system, sync);
                         // pane-border-status changes the effective content height (#288)
-                        if option == "pane-border-status" {
+                        if option == "pane-border-status" || option == "pane-border-type" {
                             resize_all_panes(&mut app);
                         }
                         if option == "window-size" && crate::resize_window::refresh_dynamic_window_sizes(&mut app) {
@@ -9562,7 +9563,7 @@ pub fn run_server(session_name: String, socket_name: Option<String>, initial_com
         for option in std::mem::take(&mut app.in_process_option_writes) {
             let sync = crate::warm_pane_sync::for_option_change(&option, &app);
             crate::warm_pane_sync::apply(&mut app, &*pty_system, sync);
-            if option == "pane-border-status" {
+            if option == "pane-border-status" || option == "pane-border-type" {
                 resize_all_panes(&mut app);
             }
             if option == "window-size" && crate::resize_window::refresh_dynamic_window_sizes(&mut app) {
@@ -9725,6 +9726,7 @@ pub fn run_server(session_name: String, socket_name: Option<String>, initial_com
                         combined_buf.push('}');
                     }
                 }
+                helpers::append_pane_border_type_json(&app, &mut combined_buf);
                 helpers::append_copy_ln_json(&app, &mut combined_buf);
                 helpers::append_floats_json(&app, &mut combined_buf);
                 // set-titles: when on, ship the expanded set-titles-string so the

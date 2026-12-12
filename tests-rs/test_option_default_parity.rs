@@ -217,6 +217,7 @@ fn window_option_listing_preserves_its_supported_surface() {
         "window-status-bell-style",
         "window-status-last-style",
         "pane-border-indicators",
+        "pane-border-type",
         "main-pane-width",
         "main-pane-height",
         "window-size",

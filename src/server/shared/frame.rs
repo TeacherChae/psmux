@@ -154,6 +154,7 @@ fn build_frame(app: &mut AppState, c: &mut FrameCache, meta_dirty: &mut bool) ->
             buf.push('}');
         }
     }
+    helpers::append_pane_border_type_json(app, buf);
     helpers::append_copy_ln_json(app, buf);
     helpers::append_floats_json(app, buf);
     if let Some(title) = sf.host_title.as_deref() {

@@ -2479,6 +2479,12 @@ pub fn parse_option_value(app: &mut AppState, key: &str, value: &str, _is_global
         "status-right-style" => { app.status_right_style = value.to_string(); }
         "clock-mode-colour" | "clock-mode-style" => { app.user_options.insert(key.to_string(), value.to_string()); }
         "pane-border-format" | "pane-border-status" | "pane-border-indicators" => { app.user_options.insert(key.to_string(), value.to_string()); }
+        // The catalog has already refused anything but joined/separate/
+        // separate-active. Every layout walk reads the process flag.
+        "pane-border-type" => {
+            crate::tree::set_border_type(value);
+            app.user_options.insert(key.to_string(), value.trim().to_string());
+        }
         // Read back from user_options by the copy mode gutter and the border
         // renderer. Without an arm here they reached the fallthrough below,
         // which stored the value (so it worked) and reported the option as
